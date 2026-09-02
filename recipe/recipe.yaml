@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.15.0"
+  version: "0.17.1"
   python_min: "3.11"
 
 package:
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://github.com/beepboop2025/liquilens-evidence-carrier/releases/download/v${{ version }}/liquilens_evidence-${{ version }}.tar.gz
-  sha256: 3c8976fff003e4671ebc3f5dab7d9e26562f2950d182460cf0ee2f57ebe72f75
+  sha256: f69750534dcc69cb796f83502be5727c4c4fc98a165b583152bc2165622044f5
 
 build:
   number: 0
@@ -45,7 +45,8 @@ tests:
       - liquilens-evidence issue-brief --help
       - liquilens-evidence verify-brief --help
       - liquilens-evidence-mcp --help
-      - python -c "from datetime import datetime, timezone; from liquilens_evidence import issue_fleet_brief, verify_fleet_brief; now = datetime(2026, 8, 25, tzinfo=timezone.utc); brief = issue_fleet_brief(carriers={}, evaluated_at=now); verified = verify_fleet_brief(brief, evaluated_at=now); assert set(verified.states.values()) == {'missing'}"
+      - python -c "from datetime import datetime, timezone; from liquilens_evidence import issue_fleet_brief, verify_fleet_brief; now = datetime(2026, 8, 25, tzinfo=timezone.utc); brief = issue_fleet_brief(carriers={}, evaluated_at=now); verified = verify_fleet_brief(brief, evaluated_at=now); assert 
+        set(verified.states.values()) == {'missing'}"
 
 about:
   homepage: https://liquilens.in/protocol/
